@@ -41,7 +41,7 @@ public class TaskWork extends JPanel {
         add(centerPanel, BorderLayout.CENTER);
 
         backButton = new JButton("🔙");
-        backButton.setBounds(10, 10, 50, 50);
+        backButton.setBounds(773, 10, 50, 50);
         centerPanel.add(backButton);
 
         backButton.addActionListener(e -> handleBackAction());
@@ -70,7 +70,7 @@ public class TaskWork extends JPanel {
         String deadlineStr = (task != null) ? task.getD_dd() + "/" + task.getD_mm() + "/" + task.getD_yy() : "N/A";
         deadlineLabel = new JLabel("Deadline: " + deadlineStr);
         deadlineLabel.setFont(new Font("Arial", Font.PLAIN, 16));
-        deadlineLabel.setBounds(50, 130, 600, 40);
+        deadlineLabel.setBounds(650, 200, 600, 40);
         centerPanel.add(deadlineLabel);
 
         // --- Down Panel (Timer & Controls) ---
