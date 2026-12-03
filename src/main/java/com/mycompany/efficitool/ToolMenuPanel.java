@@ -29,8 +29,8 @@ public class ToolMenuPanel extends JPanel{
         setLayout(null);
         setBorder(BorderFactory.createLineBorder(customColor4, 2));
         
-        logout = new JButton("k");
-        logout.setBounds(120,10,50,50);
+        logout = new JButton("❌");
+        logout.setBounds(1225,10,50,50);
         logout.setBackground(customColor2);
         logout.setBorder(BorderFactory.createLineBorder(customColor3, 2));
         add(logout);
