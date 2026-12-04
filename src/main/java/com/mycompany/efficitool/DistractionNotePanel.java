@@ -84,7 +84,7 @@ public class DistractionNotePanel extends JPanel {
                 
                 
                 JLabel msg = new JLabel("  " + text); 
-                msg.setForeground(Color.BLUE);
+                msg.setForeground(Color.WHITE);
                 msg.setBorder(BorderFactory.createLineBorder(Color.GRAY, 1));
                 
                 JButton Del = new JButton("❌");
