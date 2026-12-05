@@ -95,6 +95,18 @@ public class TaskPanel extends JPanel {
         // If east panel is visible, we show east panel (hide west). If false, show west panel.
         switchToWestPanel(!visible);
     }
+    
+    /**
+     * Opens the "Task Insert" form in the left column.
+     * Used by the dashboard's Add Task button. It does the same thing as the Add Task button
+     * in the Task Control Panel: shows the "atpanel" card of TaskEastPanel.
+     */
+    public void openAddTaskForm() {
+        if (taskEpanel != null) {
+            switchToWestPanel(false);        // make sure the control / add-task column is showing (not notes + timers)
+            taskEpanel.showCard("atpanel");  // show the Task Insert form
+        }
+    }
 }
 
 
@@ -103,6 +115,7 @@ public class TaskPanel extends JPanel {
 //import java.awt.BorderLayout;
 //import java.awt.CardLayout;
 //import java.awt.Color;
+//import java.awt.Dimension;
 //import java.util.ArrayList;
 //import javax.swing.JPanel;
 //
@@ -130,7 +143,22 @@ public class TaskPanel extends JPanel {
 //        
 //        // 1. Set up westContainer with CardLayout to swap the west panels
 //        westCardLayout = new CardLayout();
-//        westContainer = new JPanel(westCardLayout);
+//        
+//        // --- LAYOUT FIX ---
+//        // The width of the left column is no longer a fixed 450. BorderLayout.WEST asks this container
+//        // for its preferred width every time the window is laid out, so we answer with:
+//        //   35% of the TaskPanel's current width, but never below 400 px and never above 520 px.
+//        // (The height part of the answer is ignored by BorderLayout WEST, which stretches it to full height.)
+//        westContainer = new JPanel(westCardLayout) {
+//            @Override
+//            public Dimension getPreferredSize() {
+//                Dimension d = super.getPreferredSize();
+//                int panelWidth = TaskPanel.this.getWidth();
+//                int w = (panelWidth > 0) ? (int) (panelWidth * 0.35) : 450; // 450 only before the first layout
+//                w = Math.max(400, Math.min(520, w));
+//                return new Dimension(w, d.height);
+//            }
+//        };
 //        westContainer.setBackground(Color.GREEN);
 //        
 //        // 2. Add both panels to the west container
@@ -180,3 +208,5 @@ public class TaskPanel extends JPanel {
 //        switchToWestPanel(!visible);
 //    }
 //}
+//
+//
