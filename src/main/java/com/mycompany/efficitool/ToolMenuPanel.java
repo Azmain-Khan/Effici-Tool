@@ -94,7 +94,7 @@ public class ToolMenuPanel extends JPanel{
             }
         });
         
-        TaskBtn = new JButton("☑");
+        TaskBtn = new JButton("+"); // ☑
         TaskBtn.setPreferredSize(new Dimension(50, 50));
         TaskBtn.setBackground(customColor2);
         TaskBtn.setBorder(BorderFactory.createLineBorder(customColor3, 2));
