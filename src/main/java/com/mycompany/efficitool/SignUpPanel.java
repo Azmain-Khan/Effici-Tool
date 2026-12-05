@@ -57,7 +57,7 @@ public class SignUpPanel extends JPanel {
         signUp_pfPass.setPreferredSize(new Dimension(250, 50));
         addRow(2, signUpPass, signUp_pfPass);
         
-        timeStudy = new JLabel("How Much You Study: ");
+        timeStudy = new JLabel("Work time per day (minutes): ");
         timeStudy.setFont(font);
         timeStudy_tf = new JTextField();
         timeStudy_tf.setPreferredSize(new Dimension(250, 50));
