@@ -10,6 +10,7 @@ import java.awt.GradientPaint;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 import java.awt.RenderingHints;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -71,7 +72,9 @@ public class DashPanel extends JPanel{
         
         // ---------- 1. Greeting banner ----------
         Card banner = new Card(BANNER_1, BANNER_2, false);
-        banner.setLayout(new BoxLayout(banner, BoxLayout.Y_AXIS));
+        // BorderLayout (6px gap between the two lines): each label gets the FULL width of the banner,
+        // so long names are never cut off with "..."
+        banner.setLayout(new BorderLayout(0, 6));
         banner.setBorder(BorderFactory.createEmptyBorder(24, 28, 24, 28));
         
         greetingLabel = new JLabel(" ");
@@ -84,9 +87,8 @@ public class DashPanel extends JPanel{
         dateLabel.setForeground(Color.decode("#E3F1FB"));
         dateLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        banner.add(greetingLabel);
-        banner.add(Box.createVerticalStrut(6));
-        banner.add(dateLabel);
+        banner.add(greetingLabel, BorderLayout.NORTH);
+        banner.add(dateLabel, BorderLayout.CENTER);
         
         // ---------- 2. Today's plan card ----------
         Card plan = new Card(Color.WHITE, null, true);
@@ -101,10 +103,12 @@ public class DashPanel extends JPanel{
         minutesLabel.setFont(new Font("Arial", Font.BOLD, 18));
         minutesLabel.setForeground(TEXT_DARK);
         
-        JPanel header = new JPanel(new BorderLayout());
+        // GridLayout(1, 2): two equal columns. Each label gets half of the card width, which is far more than
+        // the text needs, so the text can never be cut off with "..." (title stays left, minutes stay right).
+        JPanel header = new JPanel(new GridLayout(1, 2));
         header.setOpaque(false);
-        header.add(planTitle, BorderLayout.WEST);
-        header.add(minutesLabel, BorderLayout.EAST);
+        header.add(planTitle);
+        header.add(minutesLabel);
         
         bar = new ProgressBar();
         JPanel barWrap = new JPanel(new BorderLayout());
@@ -236,6 +240,13 @@ public class DashPanel extends JPanel{
         @Override
         public Dimension getMaximumSize() {
             return new Dimension(Integer.MAX_VALUE, getPreferredSize().height);
+        }
+        
+        // Always centered inside the column. Without this, a card whose labels are left-aligned
+        // reports "left" alignment to the column's BoxLayout and gets pushed out of line with the other cards.
+        @Override
+        public float getAlignmentX() {
+            return Component.CENTER_ALIGNMENT;
         }
     }
     
