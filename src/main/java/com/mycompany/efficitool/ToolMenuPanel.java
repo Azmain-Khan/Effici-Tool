@@ -47,7 +47,7 @@ public class ToolMenuPanel extends JPanel{
         add(leftPanel, BorderLayout.WEST);
         add(rightPanel, BorderLayout.EAST);
         
-        logout = new JButton("❌");
+        logout = new JButton("↩"); // ❌ ⎋ ↩ ↪
         logout.setPreferredSize(new Dimension(50, 50)); // FlowLayout uses preferred size (setBounds no longer applies)
         logout.setBackground(customColor2);
         logout.setBorder(BorderFactory.createLineBorder(customColor3, 2));
